@@ -1,0 +1,26 @@
+
+FROM ubuntu:26.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    frr \
+    iproute2 \
+    iputils-ping \
+    iputils-arping \
+    traceroute \
+    tcpdump \
+    tshark \
+    ethtool \
+    nftables \
+    conntrack \
+    procps \
+    iperf3 \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /captures /logs
+
+WORKDIR /root
+
+CMD ["sleep", "infinity"]

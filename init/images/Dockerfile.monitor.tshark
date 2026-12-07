@@ -1,0 +1,24 @@
+
+FROM ubuntu:26.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    tshark \
+    wireshark-common \
+    tcpdump \
+    iproute2 \
+    iputils-ping \
+    ethtool \
+    procps \
+    jq \
+    python3 \
+    python3-venv \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /captures /logs
+
+WORKDIR /captures
+
+CMD ["sleep", "infinity"]

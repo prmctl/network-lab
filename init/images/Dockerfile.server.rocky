@@ -1,0 +1,33 @@
+
+FROM rockylinux:9
+
+RUN dnf install -y epel-release \
+    && dnf install -y \
+    iproute \
+    iputils \
+    traceroute \
+    tcpdump \
+    wireshark-cli \
+    ethtool \
+    net-tools \
+    bind-utils \
+    curl \
+    wget \
+    nmap-ncat \
+    iperf3 \
+    nftables \
+    conntrack-tools \
+    procps-ng \
+    lsof \
+    openssh-server \
+    python3 \
+    vim-enhanced \
+    ca-certificates \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf
+
+RUN mkdir -p /captures /logs /run/sshd
+
+WORKDIR /root
+
+CMD ["sleep", "infinity"]

@@ -1,0 +1,24 @@
+
+FROM debian:13
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    bird2 \
+    iproute2 \
+    iputils-ping \
+    iputils-arping \
+    traceroute \
+    tcpdump \
+    tshark \
+    ethtool \
+    procps \
+    iperf3 \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /captures /logs /run/bird
+
+WORKDIR /root
+
+CMD ["sleep", "infinity"]
